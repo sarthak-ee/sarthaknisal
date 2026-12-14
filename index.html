@@ -301,6 +301,8 @@ footer{margin-top:40px;font-family:var(--mono);font-size:12.5px;color:var(--fain
       <text class="t-lab" x="131.9" y="156" text-anchor="middle">SIMO flyback · <tspan class="hz">50 kHz</tspan></text>
       <line class="ld" x1="211" y1="64" x2="211" y2="95"/><circle class="pt" cx="211" cy="95" r="5"/>
       <text class="t-lab" x="205" y="58">GaN interleaved buck · <tspan class="hz">200 kHz</tspan></text>
+      <line class="ld" x1="499.3" y1="95" x2="499.3" y2="140"/><circle class="pt" cx="499.3" cy="95" r="5"/>
+      <text class="t-lab" x="499.3" y="156" text-anchor="middle">SAR ADC · <tspan class="hz">31.25 MS/s</tspan></text>
       <line class="ld" x1="628.6" y1="36" x2="628.6" y2="95"/><circle class="pt" cx="628.6" cy="95" r="5"/>
       <text class="t-lab" x="628.6" y="30" text-anchor="middle">Op-amp GBW · <tspan class="hz">301 MHz</tspan></text>
       <line class="ld" x1="807.7" y1="64" x2="807.7" y2="89"/><rect class="pt" x="805.3" y="89" width="4.8" height="12" rx="1"/>
@@ -315,26 +317,92 @@ footer{margin-top:40px;font-family:var(--mono);font-size:12.5px;color:var(--fain
 <!-- ===================== PROJECTS ===================== -->
 <section id="projects">
   <div class="sh"><h2>Circuit projects</h2><span class="n">NC State · 2025–2026</span></div>
-  <p class="lede">Six designs across RF, analog, power and digital. Each card shows the circuit and the key results; click any figure to enlarge it.</p>
+  <p class="lede">Eight designs across RF, analog, mixed-signal, power and digital, from transistor level to device TCAD. Each card shows the circuit and the key results; click any figure to enlarge it.</p>
 
   <div class="filters" role="group" aria-label="Filter projects by domain">
     <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
     <button class="chip" type="button" data-f="rf" aria-pressed="false">RF</button>
     <button class="chip" type="button" data-f="analog" aria-pressed="false">Analog</button>
+    <button class="chip" type="button" data-f="mixed" aria-pressed="false">Mixed-signal</button>
     <button class="chip" type="button" data-f="power" aria-pressed="false">Power</button>
     <button class="chip" type="button" data-f="digital" aria-pressed="false">Digital</button>
   </div>
 
   <div class="tiles">
+    <a class="tile" href="#sar" data-d="mixed"><span class="tg">Mixed-signal</span><b>12-bit 31.25 MS/s SAR ADC</b><span class="k">10.6 ENOB · 0 missing codes</span></a>
     <a class="tile" href="#vco" data-d="rf"><span class="tg">RF</span><b>6.7–7.3 GHz LC VCO</b><span class="k">−111 dBc/Hz @ 1 MHz · 13.5 mW</span></a>
     <a class="tile" href="#mmwave" data-d="rf"><span class="tg">RF · mm-wave</span><b>30 GHz Wilkinson &amp; hybrid</b><span class="k">−55.5 dB isolation · 90° split</span></a>
     <a class="tile" href="#ota" data-d="analog"><span class="tg">Analog</span><b>Folded-cascode op-amp</b><span class="k">301 MHz GBW · 1.71 mW</span></a>
     <a class="tile" href="#buck" data-d="power"><span class="tg">Power</span><b>480 W GaN interleaved buck</b><span class="k">48 → 12 V · 3.26 ns edges</span></a>
     <a class="tile" href="#simo" data-d="power"><span class="tg">Power</span><b>550 W three-output flyback</b><span class="k">≈93.8% est. · 50 kHz</span></a>
+    <a class="tile" href="#sic" data-d="power"><span class="tg">Power devices</span><b>3 kV 4H-SiC Schottky diode</b><span class="k">3075 V · SJ 2.5× unipolar limit</span></a>
     <a class="tile" href="#sram" data-d="digital"><span class="tg">Digital</span><b>32-bit dual-port 8T SRAM</b><span class="k">175 ps · 26.84 µm²</span></a>
   </div>
 
   <div class="projects">
+
+  <!-- SAR ADC -->
+  <article class="proj" data-d="mixed" id="sar">
+    <header>
+      <div class="eyebrow"><span class="dom">Mixed-signal</span><span>ECE 714</span><span>Fall 2026</span><span>3-person team</span></div>
+      <h3>12-bit, 31.25 MS/s differential SAR ADC in 90 nm CMOS</h3>
+      <p class="sum">Charge-redistribution SAR with no op-amp: bootstrapped track-and-hold, a differential CDAC that also samples the input, a preamp plus double-tail latch comparator with 7-bit offset calibration, and Verilog-A SAR logic. 1.2 V, 300 mV<sub>pp</sub> differential full scale.</p>
+    </header>
+    <div class="stats">
+      <div><b>10.6 bits</b><span>ENOB with transient noise</span></div>
+      <div><b>84.5 dBc</b><span>SFDR @ 1 MHz</span></div>
+      <div><b>0</b><span>missing codes, |DNL| &lt; 0.9 LSB</span></div>
+      <div><b>0.77 ns</b><span>comparator decision at ½ LSB</span></div>
+    </div>
+    <div class="gal">
+      <div class="gl">Circuit</div>
+      <div class="figs lead">
+        <figure><button class="zoom" type="button"><img src="img/sar-system.webp?v=5" alt="Block diagram: bootstrapped track-and-hold, P and N capacitive DACs, comparator with calibration controller, and SAR logic"></button><figcaption><b>Final ADC.</b> Bootstrapped T/H, CDAC (×4), calibrated comparator, SAR logic.</figcaption></figure>
+        <figure><button class="zoom" type="button"><img src="img/sar-comparator.webp?v=5" alt="Comparator schematic: diode-loaded preamp, double-tail first stage and latch with SR output"></button><figcaption><b>Comparator (mine).</b> Preamp + double-tail latch.</figcaption></figure>
+        <figure><button class="zoom" type="button"><img src="img/sar-bootstrap.webp?v=5" alt="Bootstrapped sampling switch schematic with clock doubler, bootstrap capacitor and sampling transistor"></button><figcaption><b>Bootstrapped switch (mine),</b> constant V<sub>GS</sub> on the sampling device.</figcaption></figure>
+      </div>
+      <div class="gl">Results</div>
+      <div class="figs">
+        <figure><button class="zoom" type="button"><img src="img/sar-fft.webp?v=5" alt="Output spectrum of the full ADC with transient noise, 1 MHz input"></button><figcaption><b>Spectrum with noise,</b> 10.58 bits, SFDR 84.5 dBc.</figcaption></figure>
+        <figure><button class="zoom" type="button"><img src="img/sar-inl-dnl.webp?v=5" alt="DNL and INL versus output code over 4096 codes"></button><figcaption><b>DNL/INL:</b> +0.88/−0.74 and +0.82/−0.44 LSB.</figcaption></figure>
+        <figure><button class="zoom" type="button"><img src="img/sar-comp-speed.webp?v=5" alt="Comparator differential output for inputs from 20 microvolts to 10 millivolts"></button><figcaption><b>Comparator speed:</b> ½ LSB resolved in 0.77 ns.</figcaption></figure>
+        <figure><button class="zoom" type="button"><img src="img/sar-cal.webp?v=5" alt="Calibration transient showing the trim code converging by binary search"></button><figcaption><b>Offset calibration</b> converges in 7 clocks.</figcaption></figure>
+      </div>
+    </div>
+    <div class="story-t">Hardest problem</div>
+    <div class="story"><div><h4>Problem</h4><p>Kickback from the latch landed on the floating CDAC top plates. With the transistor comparator the noiseless ADC fell to 10.1 bits, and the bare latch had 8.02 mV offset σ.</p></div><div><h4>What I did</h4><p>Put a low-gain, diode-loaded preamp in front of a double-tail latch to isolate the top plates and divide down latch offset and noise, then resized it for the 21 µV noise budget.</p></div><div><h4>Result</h4><p>Noiseless ENOB rose from 10.1 to 11.6 bits, offset σ dropped to 1.76 mV, input noise is 19.4 µV, and ½ LSB still resolves in 0.77 ns.</p></div></div>
+    <div class="more">
+      <div class="cols">
+        <div class="notes">
+          <div><h4>Roles</h4><p>I designed the comparator (Parts 2 and 4), the bootstrapped sampling switch, and the CDAC resize for the kT/C budget, and set up the team's Cadence libraries. Teammates built the differential CDAC and the Verilog-A SAR logic; calibration and final characterization were shared.</p></div>
+          <div><h4>What the data showed</h4>
+            <ul>
+              <li>SINAD 65.5 dB ≈ SNR, with SFDR near 85 dB: the ADC is noise-limited, not distortion-limited.</li>
+              <li>ENOB stays at 10.6 bits from 92 kHz to 14.98 MHz (Nyquist 15.6 MHz), so ERBW ≥ 14.98 MHz, because the bootstrapped T/H keeps R<sub>on</sub> constant.</li>
+              <li>Scaling the CDAC ×4 for kT/C doubled the top-plate time constant; scaling that switch as 140/k restored the ideal-comparator ADC from 11.01 to 11.76 bits.</li>
+              <li>The 11-bit target was missed by about 0.4 bit: inside the loop the comparator's noise is about 32 µV against 19.4 µV standalone.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ds-wrap">
+          <table class="ds">
+            <thead><tr><th>Parameter</th><th>Target</th><th>Simulated</th></tr></thead>
+            <tbody>
+              <tr><td>ENOB, with noise</td><td class="v t">≥ 11 bits</td><td class="v r">10.58–10.64 bits</td></tr>
+              <tr><td>ENOB, noiseless</td><td class="v t">—</td><td class="v r">11.4 bits</td></tr>
+              <tr><td>SFDR</td><td class="v t">—</td><td class="v r">84–86 dBc</td></tr>
+              <tr><td>DNL / INL</td><td class="v t">&lt; 1 LSB</td><td class="v r">+0.88/−0.74 · +0.82/−0.44 LSB</td></tr>
+              <tr><td>Comparator, ½ LSB decision</td><td class="v t">&lt; 1 ns</td><td class="v r">0.77 ns</td></tr>
+              <tr><td>Comparator input noise</td><td class="v t">≤ 21 µV</td><td class="v r">19.4 µV</td></tr>
+              <tr><td>Offset after calibration</td><td class="v t">&lt; 36.6 µV</td><td class="v r">≈ 35 µV (from ±1.76 mV)</td></tr>
+              <tr><td>ERBW</td><td class="v t">—</td><td class="v r">≥ 14.98 MHz</td></tr>
+            </tbody>
+            <caption>gpdk090 · 1.2 V · 300 mV<sub>pp</sub> differential · Spectre X transient noise · 1024-point coherent FFT</caption>
+          </table>
+        </div>
+      </div>
+    </div>
+  </article>
 
   <!-- VCO -->
   <article class="proj" data-d="rf" id="vco">
@@ -639,6 +707,65 @@ footer{margin-top:40px;font-family:var(--mono);font-size:12.5px;color:var(--fain
     </div>
   </article>
 
+  <!-- SiC Schottky -->
+  <article class="proj" data-d="power" id="sic">
+    <header>
+      <div class="eyebrow"><span class="dom">Power devices</span><span>ECE 502 · Wide-Bandgap Power Devices</span><span>Fall 2026</span><span>Individual</span></div>
+      <h3>3 kV 4H-SiC Schottky diode: edge termination and a superjunction drift</h3>
+      <p class="sum">Drift region designed by hand and verified in Silvaco Victory Device TCAD, edge termination studied in 2D, then a charge-balanced superjunction drift that beats the 4H-SiC unipolar limit of 2.06 GW/cm².</p>
+    </header>
+    <div class="stats">
+      <div><b>3075 V</b><span>1D breakdown, within 0.6% of hand design</span></div>
+      <div><b>≈ 2.97 kV</b><span>with two-zone JTE, 97% of 1D</span></div>
+      <div><b>1.07 V</b><span>superjunction V<sub>F</sub> @ 100 A/cm²</span></div>
+      <div><b>2.5–3.8×</b><span>unipolar-limit PFOM (superjunction)</span></div>
+    </div>
+    <div class="gal">
+      <div class="gl">Structures</div>
+      <div class="figs lead">
+        <figure><button class="zoom" type="button"><img src="img/wbg-structures.webp?v=5" alt="Cross-sections of the field-plate diode, the JTE-terminated diode and the superjunction drift"></button><figcaption><b>Three structures:</b> field plate, p<sup>+</sup> ring + two-zone JTE, superjunction.</figcaption></figure>
+        <figure><button class="zoom" type="button"><img src="img/wbg-jte-field.webp?v=5" alt="Electric-field map of the JTE edge at 3000 V"></button><figcaption><b>JTE at 3000 V:</b> depletion spreads ~115 µm along the surface.</figcaption></figure>
+        <figure><button class="zoom" type="button"><img src="img/wbg-sj-field.webp?v=5" alt="Electric-field map of the superjunction half-cell at 3000 V"></button><figcaption><b>Superjunction at 3000 V:</b> nearly flat field in the pillars.</figcaption></figure>
+      </div>
+      <div class="gl">Results</div>
+      <div class="figs">
+        <figure><button class="zoom" type="button"><img src="img/wbg-c1c2-reverse.webp?v=5" alt="Reverse current-voltage curves for designs C1 and C2 on a log scale"></button><figcaption><b>Reverse I–V:</b> C1 2250 V, C2 3075 V.</figcaption></figure>
+        <figure><button class="zoom" type="button"><img src="img/wbg-edge.webp?v=5" alt="Reverse current-voltage curves of the unterminated and field-plate edge cells"></button><figcaption><b>Edge:</b> 285 V bare, ≈600 V with field plate.</figcaption></figure>
+        <figure><button class="zoom" type="button"><img src="img/wbg-sj-cutline.webp?v=5" alt="Vertical electric-field cutline through the superjunction n-pillar at 3000 V"></button><figcaption><b>Flat 1.31 MV/cm field</b> vs. 1.83 MV/cm triangle.</figcaption></figure>
+        <figure><button class="zoom" type="button"><img src="img/wbg-sj-forward.webp?v=5" alt="Forward current-voltage curve of the superjunction diode"></button><figcaption><b>Superjunction forward I–V,</b> R<sub>on,sp</sub> 1.63–1.78 mΩ·cm².</figcaption></figure>
+      </div>
+    </div>
+    <div class="story-t">Hardest problem</div>
+    <div class="story"><div><h4>Problem</h4><p>The first design, sized with the textbook critical field of 2.2 MV/cm, broke down in TCAD at 2250 V, 25% short of 3 kV.</p></div><div><h4>What I did</h4><p>Solved the ionization integral with the simulator's 4H-SiC coefficients and found that the effective critical field at 3×10<sup>15</sup> cm<sup>−3</sup> is only 1.85 MV/cm, then redesigned the drift (3×10<sup>15</sup> cm<sup>−3</sup>, 33 µm).</p></div><div><h4>Result</h4><p>The integral predicted the first design within 0.5%, and the new design blocks 3075 V in TCAD, within 0.6% of the hand value.</p></div></div>
+    <div class="more">
+      <div class="cols">
+        <div class="notes">
+          <div><h4>What the data showed</h4>
+            <ul>
+              <li>Field crowding at the anode corner limited the bare edge to 285 V; a 20 µm field plate gave ≈600 V; a two-zone JTE near ε<sub>s</sub>E<sub>C</sub>/q gave ≈2.97 kV.</li>
+              <li>A uniform drift reaches only 57% of the unipolar limit, because R<sub>on,sp</sub> scales as 1/E<sub>C</sub><sup>3</sup>.</li>
+              <li>Charge-balanced 3×10<sup>16</sup> cm<sup>−3</sup> pillars hold 3000 V with a 28% lower peak field and about 5× lower R<sub>on,sp</sub>.</li>
+            </ul>
+          </div>
+          <div><h4>Limits of the study</h4><p>JTE and superjunction breakdown come from the ionization integral on field cutlines (±2–3%), validated against the 1D result within 1.5%. Charge-imbalance and mesh-sensitivity studies were not done.</p></div>
+        </div>
+        <div class="ds-wrap">
+          <table class="ds">
+            <thead><tr><th>TCAD</th><th>Uniform drift (C2)</th><th>Superjunction</th></tr></thead>
+            <tbody>
+              <tr><td>Breakdown</td><td class="v r">3075 V</td><td class="v r">≥ 3.0 kV (≈ 3.56 kV est.)</td></tr>
+              <tr><td>V<sub>F</sub> @ 100 A/cm²</td><td class="v r">1.69 V</td><td class="v r">1.07 V</td></tr>
+              <tr><td>R<sub>on,sp</sub></td><td class="v r">8.09 mΩ·cm²</td><td class="v r">1.63–1.78 mΩ·cm²</td></tr>
+              <tr><td>PFOM = BV²/R<sub>on,sp</sub></td><td class="v r">1.17 GW/cm²</td><td class="v r">5.1–7.8 GW/cm²</td></tr>
+              <tr><td>vs. unipolar limit</td><td class="v r">0.57×</td><td class="v r">2.5–3.8×</td></tr>
+            </tbody>
+            <caption>Silvaco Victory Device 2025 · Ti contact, Φ<sub>B</sub> = 1.2 eV · impact ionization, barrier lowering and tunneling</caption>
+          </table>
+        </div>
+      </div>
+    </div>
+  </article>
+
   <!-- SRAM -->
   <article class="proj" data-d="digital" id="sram">
     <header>
@@ -678,15 +805,8 @@ footer{margin-top:40px;font-family:var(--mono);font-size:12.5px;color:var(--fain
 <!-- ===================== IN PROGRESS ===================== -->
 <section id="in-progress">
   <div class="sh"><h2>In progress</h2><span class="n">Fall 2026</span></div>
-  <p class="lede">Current designs. Results will be added as each one is finished.</p>
+  <p class="lede">Designs still being finished. Results will be added as each one is complete.</p>
   <div class="wip">
-    <article>
-      <span class="eyebrow"><span class="dom">Mixed-signal</span><span>ECE 714</span></span>
-      <h3>12-bit SAR ADC</h3>
-      <p>Charge-redistribution SAR ADC with no op-amp: split-array capacitive DAC, latched comparator, bootstrapped track-and-hold with charge-injection cancellation, and Verilog-A SAR logic. Sized from a noise and timing budget (kT/C, T&amp;H settling, comparator metastability and Monte Carlo offset).</p>
-      <div class="specs"><span>11 ENOB target</span><span>&gt; 30 MS/s</span><span>90 nm GPDK</span><span>1.2 V</span><span>300 mV FS</span></div>
-      <span class="st">Design reviews under way</span>
-    </article>
     <article>
       <span class="eyebrow"><span class="dom">Power IC</span><span>Independent project</span><span>Cadence Virtuoso</span></span>
       <h3>Energy-harvesting boost converter</h3>
@@ -695,18 +815,11 @@ footer{margin-top:40px;font-family:var(--mono);font-size:12.5px;color:var(--fain
       <span class="st">Design in progress</span>
     </article>
     <article>
-      <span class="eyebrow"><span class="dom">Analog · PMU</span><span>Cadence Virtuoso</span></span>
+      <span class="eyebrow"><span class="dom">Analog · PMU</span><span>45 nm GPDK</span><span>Cadence Virtuoso</span></span>
       <h3>Low-dropout regulator</h3>
-      <p>PMOS pass device driven by a single-stage OTA error amplifier, designed for dropout, PSRR and quiescent current.</p>
-      <div class="specs"><span>PMOS pass</span><span>single-stage OTA</span></div>
-      <span class="st">Design complete, write-up next</span>
-    </article>
-    <article>
-      <span class="eyebrow"><span class="dom">Devices</span><span>ECE 502 · TCAD</span></span>
-      <h3>Wide-bandgap power device</h3>
-      <p>Hand design of the drift region, then TCAD simulation of a WBG/UWBG power device to a target breakdown voltage.</p>
-      <div class="specs"><span>drift-region design</span><span>TCAD</span></div>
-      <span class="st">Due November 2026</span>
+      <p>PMOS pass device driven by a two-stage op-amp error amplifier, regulating 1.8 V down to 1.2 V for loads up to 50 mA. Design targets: 200 mV dropout, 60 dB low-frequency PSRR, 60 µA quiescent current and 60° phase margin.</p>
+      <div class="specs"><span>PMOS pass</span><span>two-stage error amp</span><span>1.8 V → 1.2 V</span><span>50 mA</span></div>
+      <span class="st">Circuit designed, simulation plots next</span>
     </article>
   </div>
 </section>
@@ -780,7 +893,7 @@ footer{margin-top:40px;font-family:var(--mono);font-size:12.5px;color:var(--fain
     </div>
     <div class="panel edu">
       <div><h4>North Carolina State University</h4><span class="m">MS Electrical Engineering · Aug 2025 – May 2027</span>
-        <p>Analog Electronics (ECE 511), ICs for Wireless (ECE 712), Power Electronics (ECE 534), RF Design for Wireless (ECE 549), Power Electronics Design &amp; Packaging (ECE 533), VLSI Design (ECE 546). Current: ECE 714 (mixed-signal), ECE 553 (power semiconductor devices), ECE 502 (WBG device design &amp; TCAD).</p></div>
+        <p>Analog Electronics (ECE 511), ICs for Wireless (ECE 712), Power Electronics (ECE 534), RF Design for Wireless (ECE 549), Power Electronics Design &amp; Packaging (ECE 533), VLSI Design (ECE 546), ECE 714 (mixed-signal), ECE 553 (power semiconductor devices), ECE 502 (wide-bandgap power devices &amp; TCAD).</p></div>
       <div><h4>MIT World Peace University, Pune</h4><span class="m">B.Tech Electronics &amp; Communication · 2019 – 2023</span>
         <p>CMOS Digital VLSI Design, Mixed-Signal CMOS Design.</p></div>
       <div class="cert"><span class="seal">8.1</span><div><b>Ignition 8.1 Certified</b><span>Inductive Automation · March 2024</span></div></div>
